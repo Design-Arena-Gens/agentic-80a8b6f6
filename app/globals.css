@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --grid-size: 28px;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 20%, rgba(88, 37, 255, 0.35), transparent 45%),
+    radial-gradient(circle at 90% 30%, rgba(82, 255, 224, 0.35), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(255, 126, 219, 0.25), transparent 40%),
+    #05030a;
+}
+
+.grid-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  mask-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.5), transparent 70%);
+}
+
+.frosted {
+  background: rgba(12, 9, 19, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.orbital-gradient {
+  background: linear-gradient(120deg, rgba(88, 37, 255, 0.9), rgba(82, 255, 224, 0.35) 40%, rgba(255, 126, 219, 0.65));
+  background-size: 200% 200%;
+  animation: shimmer 18s ease infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
